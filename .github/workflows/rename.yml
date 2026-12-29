@@ -1,0 +1,22 @@
+name: Rename site file
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          if [ -f junkcarsville-website.html ]; then
+            git config user.name "Labettillc1"
+            git config user.email "LaBettigroupsllc@gmail.com"
+            git mv junkcarsville-website.html index.html
+            git commit -m "Rename junkcarsville-website.html to index.html"
+            git push
+          else
+            echo "Source file not found"
+            exit 1
+          fi
