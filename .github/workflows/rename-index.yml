@@ -1,0 +1,17 @@
+name: Rename index file
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename homepage file
+        run: |
+          git config user.name "Labettillc1"
+          git config user.email "labettillc1@users.noreply.github.com"
+          git mv -f index-with-city-links.html index.html
+          git commit -m "Homepage: add Areas we serve city links"
+          git push
