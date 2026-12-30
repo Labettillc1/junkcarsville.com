@@ -5,10 +5,11 @@ permissions:
   contents: write
 jobs:
   rename:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - name: Rename homepage file
+        shell: bash
         run: |
           git config user.name "Labettillc1"
           git config user.email "labettillc1@users.noreply.github.com"
