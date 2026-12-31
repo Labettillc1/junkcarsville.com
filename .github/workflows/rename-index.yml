@@ -12,6 +12,6 @@ jobs:
         run: |
           git config user.name "Labettillc1"
           git config user.email "labettigroupsllc@gmail.com"
-          git mv index-with-makes-links.html index.html
+          git mv -f index-with-makes-links.html index.html
           git commit -m "Rename index-with-makes-links.html to index.html"
           git push
